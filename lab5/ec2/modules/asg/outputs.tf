@@ -12,3 +12,8 @@ output "launch_template_id" {
   description = "ID du Launch Template créé"
   value       = aws_launch_template.this.id
 }
+
+output "launch_template_version" {
+  description = "Version du Launch Template créé"
+  value       = aws_launch_template.this.latest_version
+}
