@@ -37,7 +37,9 @@ Poste client (IP publique /32)
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-> **Note sur les subnets du VPC `Lab5-6` :** le VPC `Lab5-6` (`vpc-01542b251b56a19d2`) ne contenant aucun sous-réseau préexistant et RDS exigeant un **DB Subnet Group couvrant au moins 2 Availability Zones**, Student A crée les 2 subnets privés (AZ `a` et AZ `b`) ainsi qu'un subnet public (AZ `a`, routé vers l'Internet Gateway existante) dans `network_rds/`.
+> **Note après le destroy du LAB 5 :** le VPC `Lab5-6` existe toujours (`vpc-01542b251b56a19d2`), mais les subnets `student_21_8` créés par le LAB 5 ont été supprimés. L'inventaire AWS montre d'autres subnets portant les tags d'autres binômes ; ils ne sont ni réutilisés ni supprimés par ce projet. Les CIDR `192.168.8.0/24`, `192.168.21.0/24` et `192.168.121.0/24` étaient libres lors de l'inventaire. Student A recrée deux subnets privés (AZ `a` et `b`) pour le DB Subnet Group RDS, plus un subnet public (AZ `a`) pour le bastion. Le VPC et son Internet Gateway sont réutilisés.
+
+> **État du déploiement Student A :** le socle réseau est créé et appliqué : deux subnets privés (`192.168.21.0/24` en AZ `a`, `192.168.121.0/24` en AZ `b`), un subnet public (`192.168.8.0/24` en AZ `a`), leurs route tables et associations. Le state est dans `network_rds.tfstate`. La partie RDS, ses Security Groups et les paramètres SSM reste à réaliser ; aucune base de données n'a encore été créée par cette stack.
 
 ---
 
@@ -85,11 +87,11 @@ Chaque stack ne déploie qu'une instance unique de ses ressources (1 RDS côté 
 lab6/
 ├── README.md
 ├── network_rds/        ← Student A (21) — state: network_rds.tfstate
-│   ├── providers.tf    # Backend S3 + providers aws et random
+│   ├── providers.tf    # Backend S3 + provider AWS
 │   ├── variables.tf    # aws_region, vpc_name, student_pair, bastion_sg_id (défaut "")
 │   ├── data.tf         # VPC "Lab5-6", AZs, Internet Gateway (+ SG bastion à l'étape 3)
-│   ├── main.tf         # 3 subnets + route tables, SG RDS, DB Subnet Group, RDS, SSM
-│   └── outputs.tf      # rds_sg_id, rds_address, public_subnet_id, ssm_prefix
+│   ├── main.tf         # subnets + routes (présents), puis SG RDS, DB Subnet Group, RDS, SSM
+│   └── outputs.tf      # IDs réseau (présents), puis rds_sg_id, rds_address, ssm_prefix
 │
 └── bastion/            ← Student B (8)  — state: bastion.tfstate
     ├── providers.tf    # Backend S3 + provider aws
