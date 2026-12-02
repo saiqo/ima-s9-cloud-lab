@@ -45,7 +45,7 @@ resource "aws_iam_role" "bastion" {
   })
 }
 
-# IAM Policy for Bastion Host : what the role can do (policy to read SSM parameters)
+# IAM Policy for Bastion Host -> what the role can do (policy to read SSM parameters)
 resource "aws_iam_role_policy" "ssm_read" {
   name = "${var.student_pair}_lab6_ssm_read"
   role = aws_iam_role.bastion.name
@@ -60,13 +60,13 @@ resource "aws_iam_role_policy" "ssm_read" {
   })
 }
 
-# IAM Instance Profile : for the future EC2 instance to use the IAM role
+# IAM Instance Profile -> for the future EC2 instance to use the IAM role
 resource "aws_iam_instance_profile" "bastion" {
   name = "${var.student_pair}_lab6_bastion_profile"
   role = aws_iam_role.bastion.name
 }
 
-# Connect without SSH key, using SSM Session Manager (+ no need to open port 22 in the SG if used).
+# Connect without SSH key, using SSM Session Manager, AmazonSSMManagedInstanceCore is managed by AWS to allow minimal permissions for SSM Session Manager to work
 resource "aws_iam_role_policy_attachment" "ssm_core" {
   role       = aws_iam_role.bastion.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"

@@ -1,1 +1,1 @@
-allowed_ssh_cidrs = "X.X.X.X/32"
+allowed_ssh_cidr = "X.X.X.X/32"
