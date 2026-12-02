@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+
+# Installation du client PostgreSQL
+dnf install -y postgresql15
+systemctl enable --now amazon-ssm-agent
+
+# Création du script de connexion RDS (lit les secrets dynamiquement via le rôle IAM)
+cat <<'SCRIPT' > /home/ec2-user/connect-db.sh
+#!/bin/bash
+set -euo pipefail
+
+REGION="${aws_region}"
+PREFIX="/lab6/db/${student_pair}"
+
+DB_HOST=$(aws ssm get-parameter --region "$REGION" --name "$PREFIX/host" --query "Parameter.Value" --output text)
+DB_PORT=$(aws ssm get-parameter --region "$REGION" --name "$PREFIX/port" --query "Parameter.Value" --output text)
+DB_NAME=$(aws ssm get-parameter --region "$REGION" --name "$PREFIX/dbname" --query "Parameter.Value" --output text)
+DB_USER=$(aws ssm get-parameter --region "$REGION" --name "$PREFIX/username" --query "Parameter.Value" --output text)
+DB_PASS=$(aws ssm get-parameter --region "$REGION" --name "$PREFIX/password" --with-decryption --query "Parameter.Value" --output text)
+
+PGPASSWORD="$DB_PASS" psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME"
+SCRIPT
+
+chmod +x /home/ec2-user/connect-db.sh
+chown ec2-user:ec2-user /home/ec2-user/connect-db.sh
