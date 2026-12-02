@@ -5,6 +5,10 @@ Architecture déployée en binôme sur AWS (`eu-west-3`) avec deux states Terraf
 - **Student X (Student 8)** : couche stockage S3 (`lab7/storage/`) — bucket privé, chiffrement SSE-S3, versioning, règles de lifecycle et démonstration de restauration de versions.
 - **Student Y (Student 21)** : couche accès & compute (`lab7/compute/`) — instance EC2 dédiée, rôle IAM moindre privilège limité au préfixe `shared/` (lecture/écriture/listage uniquement, sans suppression) et accès via SSM Session Manager sans clés AWS statiques.
 
+Le [guide de la partie Student Y](./compute/README.md) explique le backend, les variables,
+les datasources AMI/réseau, le rôle IAM, sa policy S3 limitée à `shared/`, les permissions
+Session Manager et l'instance profile, avec les extraits de code correspondants.
+
 > Le Lab 7 est conçu pour être **totalement indépendant du Lab 6** : la destruction du Lab 6 n'affecte ni le bucket S3 ni l'instance EC2 du Lab 7.
 
 ---

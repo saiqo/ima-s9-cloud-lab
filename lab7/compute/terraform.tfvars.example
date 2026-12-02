@@ -1,0 +1,8 @@
+# Exemple : ce fichier n'est pas chargé automatiquement par Terraform.
+aws_region    = "eu-west-3"
+student_pair  = "student_21_8"
+instance_type = "t3.micro"
+
+# Obligatoire : décommenter et remplacer avec les valeurs de Student X.
+# bucket_name = "NOM_DU_BUCKET_LAB7"
+# bucket_arn  = "arn:aws:s3:::NOM_DU_BUCKET_LAB7"
