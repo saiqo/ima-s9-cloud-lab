@@ -27,3 +27,15 @@ variable "student_y_number" {
   type        = number
   default     = 8
 }
+
+variable "db_engine_version" {
+  description = "Version mineure PostgreSQL 14 proposée par AWS RDS."
+  type        = string
+  default     = "14.25"
+}
+
+variable "bastion_sg_id" {
+  description = "ID du Security Group Bastion fourni par Student B."
+  type        = string
+  default     = "sg-0f4746a5df9cef6b8"
+}

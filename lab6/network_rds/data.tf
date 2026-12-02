@@ -18,3 +18,8 @@ data "aws_internet_gateway" "lab6" {
     values = [data.aws_vpc.lab6.id]
   }
 }
+
+# Le SG du bastion est créé dans le state de Student B ; on le lit par son ID.
+data "aws_security_group" "bastion" {
+  id = var.bastion_sg_id
+}
